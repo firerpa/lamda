@@ -1,5 +1,11 @@
 CHANGELOG
 
+Version 10.15
+-----------
+
+* Upgrade Frida to 17.30.2
+* Fix memory leak
+
 Version 10.14
 -----------
 
