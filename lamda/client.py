@@ -2219,10 +2219,10 @@ class OcrOperator(object):
     def textContains(self, item):
         return self.rule in item["text"]
     def find_target_item(self):
-        m = [e for e in self.elements \
-                            if self.match(e)]
-        o = (m and len(m) > self.index) != True
-        return None if o else m[self.index]
+        matches = [e for e in self.elements if self.match(e)]
+        if -len(matches) <= self.index < len(matches):
+            return matches[self.index]
+        return None
     def find_item_or_throw(self):
         item = self.find_target_item()
         msg = "OcrSelector[{}={}]".format(self.func, self.rule)
