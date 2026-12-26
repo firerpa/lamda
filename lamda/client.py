@@ -2317,10 +2317,10 @@ class OcrEngine(object):
         return output
     def format(self, box, text, confidence):
         bound = Bound()
-        bound.left      = int(min(p[0] for p in box))
-        bound.top       = int(min(p[1] for p in box))
-        bound.bottom    = int(max(p[1] for p in box))
-        bound.right     = int(max(p[0] for p in box))
+        bound.left      = max(0, int(min(p[0] for p in box)))
+        bound.top       = max(0, int(min(p[1] for p in box)))
+        bound.bottom    = max(0, int(max(p[1] for p in box)))
+        bound.right     = max(0, int(max(p[0] for p in box)))
         info = dict(text=text, confidence=confidence,
                                         bound=bound)
         return info
