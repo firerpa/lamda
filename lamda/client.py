@@ -2331,6 +2331,8 @@ class Device(object):
                                         certificate=None,
                                         session=None):
         self.certificate = certificate
+        if ":" in host and not host.startswith("["):
+            host = "[{0}]".format(host)
         self.server = "{0}:{1}".format(host, port)
         policy = dict()
         policy["maxAttempts"] = 5
