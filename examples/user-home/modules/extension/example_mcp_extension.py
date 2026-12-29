@@ -3,6 +3,8 @@
 # Distributed under MIT license.
 # See file LICENSE for detail or copy at https://opensource.org/licenses/MIT
 import base64
+import os
+from pathlib import Path
 
 from lamda.utils import getprop
 from lamda.extensions import BaseMcpExtension
@@ -22,7 +24,17 @@ class ExampleMcpExtension(BaseMcpExtension):
         return TextContent(text=getprop(name) or "")
     @mcp("resource", uri="file://{absolute_path}")
     def get_file(self, ctx, absolute_path: Annotated[str, "Absolute file path"]):
-        """ Read file content on the device by full path """
-        blob = base64.b64encode(open(absolute_path, "rb").read()).decode()
-        return BlobResourceContents(blob=blob, uri=f"file://{absolute_path}",
-                                    mimeType="text/plain")
+        """Read file content within an allowed root directory (prevents CWE-22)."""
+        allowed_root = Path(
+            os.environ.get("MCP_ALLOWED_FILE_ROOT", "/data/local/tmp")
+        ).resolve()
+        target = Path(absolute_path).resolve()
+        if not target.is_relative_to(allowed_root):
+            raise PermissionError(
+                f"Access denied: path must reside under {allowed_root}"
+            )
+        with target.open("rb") as fh:
+            blob = base64.b64encode(fh.read()).decode()
+        return BlobResourceContents(
+            blob=blob, uri=f"file://{target}", mimeType="text/plain"
+        )
