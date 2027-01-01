@@ -1,4 +1,4 @@
-mitmproxy>9.0.0
+mitmproxy>=12.2.2
 dnspython
 httpx[socks]<0.28.0
 packaging

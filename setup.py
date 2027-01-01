@@ -21,9 +21,9 @@ setuptools.setup(
     install_requires= [
         "grpcio-tools>=1.35.0,<=1.82.0",
         "grpc-interceptor>=0.13.0,<=0.15.4",
-        "grpcio>=1.35.0,<=1.82.0",
-        "cryptography>=35.0.0",
-        "msgpack>=1.0.0",
+        "grpcio>=1.56.2,<=1.82.0",
+        "cryptography>=50.0.0",
+        "msgpack>=1.2.3",
         "asn1crypto>=1.0.0,<2",
         "pem==23.1.0",
     ],
